@@ -1,0 +1,36 @@
+income = 0
+expenses = []
+
+while True:
+    print("\n--- Expense Manager ---")
+    print("1. Add income")
+    print("2. Add expense")
+    print("3. Show report")
+    print("4. Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        amount = float(input("Enter income: "))
+        income += amount
+        print("Income added!")
+
+    elif choice == "2":
+        amount = float(input("Enter expense: "))
+        expenses.append(amount)
+        print("Expense added!")
+
+    elif choice == "3":
+        total_expenses = sum(expenses)
+        balance = income - total_expenses
+
+        print("Total income:", income)
+        print("Total expenses:", total_expenses)
+        print("Remaining balance:", balance)
+
+    elif choice == "4":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice!")
